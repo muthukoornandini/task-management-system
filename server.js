@@ -1,7 +1,7 @@
 
-
 const express = require("express");
 const dotenv = require("dotenv");
+const path = require("path");
 const connectDB = require("./config/db");
 const errorMiddleware = require("./middleware/errorMiddleware");
 
@@ -11,16 +11,15 @@ const app = express();
 
 app.use(express.json());
 
+// Serve HTML, CSS and JavaScript
+app.use(express.static(path.join(__dirname, "public")));
+
+// Task API routes
 const taskRoutes = require("./routes/taskRoutes");
 app.use("/api/tasks", taskRoutes);
 
+// Database connection
 connectDB();
-
-app.get("/", (req, res) => {
-    res.status(200).json({
-        message: "Task Management API is running successfully"
-    });
-});
 
 // Error Handling Middleware
 app.use(errorMiddleware);
